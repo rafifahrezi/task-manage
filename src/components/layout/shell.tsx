@@ -30,7 +30,7 @@ export function Sidebar({
   onAddBoard,
 }: {
   myTaskCount?: number;
-  active?: "boards" | "my-tasks";
+  active?: "home" | "boards" | "my-tasks" | "routines";
   boards?: BoardSummary[];
   activeBoardId?: string;
   onSelectBoard?: (id: string) => void;
@@ -45,10 +45,18 @@ export function Sidebar({
       </div>
       <div className="mb-2 px-2 text-[10px] font-medium uppercase tracking-[.14em] text-muted">Workspace</div>
       <nav className="space-y-1" aria-label="Main navigation">
-        <Link href="/my-tasks" aria-current={active === "my-tasks" ? "page" : undefined} className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium ${active === "my-tasks" ? "bg-[#1b1b20] text-primary" : "text-secondary hover:bg-[#17171a] hover:text-primary"}`}><Icon name="check" size={16} />My tasks<span className="ml-auto rounded bg-[#252529] px-1.5 py-0.5 text-[10px] tabular-nums">{myTaskCount}</span></Link>
+        <Link href="/" aria-current={active === "home" ? "page" : undefined} className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium ${active === "home" ? "bg-[#1b1b20] text-primary" : "text-secondary hover:bg-[#17171a] hover:text-primary"}`}><Icon name="board" size={16} />Dashboard</Link>
+        <Link href="/routines" aria-current={active === "routines" ? "page" : undefined} className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium ${active === "routines" ? "bg-[#1b1b20] text-primary" : "text-secondary hover:bg-[#17171a] hover:text-primary"}`}><Icon name="calendar" size={16} />Routines</Link>
+
+        {/* Next features   */}
+
+        {/* <Link href="/my-tasks" aria-current={active === "my-tasks" ? "page" : undefined} className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium ${active === "my-tasks" ? "bg-[#1b1b20] text-primary" : "text-secondary hover:bg-[#17171a] hover:text-primary"}`}><Icon name="check" size={16} />My tasks<span className="ml-auto rounded bg-[#252529] px-1.5 py-0.5 text-[10px] tabular-nums">{myTaskCount}</span></Link>
         <Link href="/" aria-current={active === "boards" ? "page" : undefined} className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium ${active === "boards" ? "bg-[#1b1b20] text-primary" : "text-secondary hover:bg-[#17171a] hover:text-primary"}`}><Icon name="board" size={16} />Boards</Link>
+       */}
       </nav>
-      <div className="mb-2 mt-8 flex items-center justify-between px-2 text-[10px] font-medium uppercase tracking-[.14em] text-muted">
+      {/* Next features   */}
+
+      {/* <div className="mb-2 mt-8 flex items-center justify-between px-2 text-[10px] font-medium uppercase tracking-[.14em] text-muted">
         <span>Your boards</span>
         {onAddBoard && <AddBoardButton onCreate={onAddBoard} />}
       </div>
@@ -64,7 +72,8 @@ export function Sidebar({
             <span className="truncate">{board.title}</span>
           </button>
         ))}
-      </nav>
+      </nav> */}
+
       <div className="mt-auto flex items-center gap-2.5 border-t border-hairline px-2 pt-4">
         <div className="grid h-7 w-7 place-items-center rounded-full bg-[#476a62] text-[10px] font-semibold">RA</div>
         <div><p className="text-xs font-medium">Nur Kamalia</p><p className="mt-0.5 text-[10px] text-muted">Admin Panel</p></div>

@@ -1,0 +1,2 @@
+// Reserved route for the per-board page (Jira-style drag-drop board by id, e.g. /board/<id>).
+// Intentionally empty pending review — see docs/AGENT.md.

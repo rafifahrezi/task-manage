@@ -1,4 +1,4 @@
-import type { Priority } from "@/types/domain";
+import type { Priority, RoutineStatus } from "@/types/domain";
 
 /** Firestore documents follow the ERD in docs/perencanaan_dashboard_task_management_kanban.md. */
 export const DEMO_USER = "RA";
@@ -52,6 +52,27 @@ export type AssigneeDoc = {
   board_id: string;
   card_id: string;
   user_id: string;
+};
+
+/**
+ * Recurring-routine matrix (separate from boards).
+ * A routine is a permanent list item; a log records one status per routine+date.
+ * `archived_at` is the date key it was archived on, so history before it stays visible.
+ */
+export type RoutineDoc = {
+  title: string;
+  position: number;
+  archived_at: string | null;
+  created_at: string;
+};
+
+export type RoutineLogDoc = {
+  routine_id: string;
+  date: string;
+  status: RoutineStatus;
+  /** Title snapshot at write time, so renaming a routine never rewrites its history. */
+  title?: string;
+  updated_at: string;
 };
 
 export type BoardSummary = { id: string; title: string };

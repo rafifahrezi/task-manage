@@ -1,6 +1,18 @@
 export type Priority = "low" | "medium" | "high";
 export type BoardRole = "admin" | "member" | "viewer";
 
+/** One routine on one date: Belum, Selesai, or Dilewati. */
+export type RoutineStatus = "pending" | "done" | "skipped";
+
+/** A permanent routine. `archivedAt` is the date key from which it stops appearing. */
+export type Routine = {
+  id: string;
+  title: string;
+  position: number;
+  archivedAt: string | null;
+  createdAt: string;
+};
+
 export type ChecklistItem = {
   id: string;
   title: string;

@@ -72,11 +72,16 @@ Peta lokasi agar agen tidak membuat file duplikat atau salah menempatkan kompone
 | :--- | :--- | :--- |
 | Inisialisasi Firebase | `src/lib/firebase.ts` | komponen / page |
 | Sinkronisasi board (Firestore) | `src/lib/firestore/board.ts` | langsung di komponen |
+| Sinkronisasi rutinitas harian | `src/lib/firestore/routine.ts` + `src/lib/routine.ts` (logika murni) | langsung di komponen |
+| State + aksi rutinitas | `src/hooks/use-routines.ts` | di komponen matrix |
 | Bentuk view model dari koleksi | `src/lib/firestore/assemble.ts` | di komponen / hook |
 | Primitif UI (Button, Input, Modal) | `src/components/ui/` | duplikat per fitur |
 | Tipe domain | `src/types/` | inline di komponen |
 | Posisi / ordering card | `src/lib/firestore/board.ts` memakai helper `src/lib/utils.ts` | di komponen / hook |
 | Keputusan desain visual | lihat `skills.md` (impeccable + DESIGN.md bila ada) | hardcoded di banyak tempat |
+
+> Koleksi rutinitas (`routines`, `routine_logs`) sengaja terpisah dari ERD board. Satu log per
+> `routine+date` memakai doc id deterministik `${routineId}|${date}` agar refresh tidak membuat duplikat.
 
 ---
 
